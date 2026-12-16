@@ -1,0 +1,1561 @@
+  !DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Teoría Argumentativa de la Racionalidad · Quiz Interactivo</title>
+  <style>
+    /* ==========================================================================
+       Variables de diseño y paleta académica moderna
+       ========================================================================== */
+    :root {
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --indigo-900: #1e1b4b;
+      --indigo-700: #4338ca;
+      --indigo-600: #4f46e5;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-50: #ecfdf5;
+      --emerald-200: #a7f3d0;
+
+      --coral-600: #e11d48;
+      --coral-500: #f43f5e;
+      --coral-50: #fff1f2;
+      --coral-200: #fecdd3;
+
+      --amber-700: #b45309;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       Contenedor principal y cabecera de estado
+       ========================================================================== */
+    .app-wrapper {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: none;
+    }
+
+    .topbar.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+    }
+
+    .block-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--indigo-100);
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .score-pill {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid var(--emerald-200);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo-600), #6366f1);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       Tarjetas de pantalla (Inicio, Pregunta, Resultados)
+       ========================================================================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      animation: slideUp 0.32s ease;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 18px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Pantalla de Inicio */
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--indigo-700);
+      background: var(--indigo-50);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.08rem;
+      color: var(--indigo-700);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero-attribution {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .blocks-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .overview-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .overview-item .step-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--indigo-600);
+      margin-bottom: 4px;
+    }
+
+    .overview-item h3 {
+      font-size: 0.98rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .overview-item p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo-700), var(--indigo-600));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.36);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy-800);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    /* ==========================================================================
+       Preguntas Tipo Test
+       ========================================================================== */
+    .question-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--indigo-600);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: clamp(1.12rem, 2.5vw, 1.32rem);
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--indigo-600);
+      background: var(--indigo-50);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--navy-800);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+      color: #064e3b;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--emerald-500);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--coral-500);
+      background: var(--coral-50);
+      color: #881337;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--coral-500);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       Laboratorio Interactivo de Wason
+       ========================================================================== */
+    .rule-box {
+      background: linear-gradient(135deg, var(--indigo-900), var(--navy-800));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .rule-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .rule-statement {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .rule-formula {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 6px;
+      color: #e0e7ff;
+    }
+
+    .wason-instruction {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .wason-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .wason-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .wason-card {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      min-height: 132px;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wason-card:hover:not(.locked) {
+      transform: translateY(-3px);
+      border-color: var(--indigo-600);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.15);
+    }
+
+    .wason-card.selected {
+      border-color: var(--indigo-600);
+      background: var(--indigo-50);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .wason-card.selected::after {
+      content: "Seleccionada";
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--indigo-600);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .wason-card.locked {
+      cursor: default;
+      transform: none;
+    }
+
+    .wason-card.result-correct {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+    }
+
+    .wason-card.result-wrong {
+      border-color: var(--coral-500);
+      background: var(--coral-50);
+    }
+
+    .wason-card.result-missed {
+      border-color: var(--amber-500);
+      background: var(--amber-50);
+    }
+
+    .wason-main {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.1;
+    }
+
+    .wason-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .wason-logic-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .selection-hint {
+      font-size: 0.86rem;
+      color: var(--amber-700);
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .selection-hint.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Recuadro de Explicación Pedagógica
+       ========================================================================== */
+    .feedback-box {
+      margin-top: 22px;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border-left: 5px solid var(--indigo-600);
+      background: #f8fafc;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--emerald-50);
+      border-left-color: var(--emerald-500);
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--coral-50);
+      border-left-color: var(--coral-500);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-box.is-correct .feedback-title {
+      color: var(--emerald-600);
+    }
+
+    .feedback-box.is-wrong .feedback-title {
+      color: var(--coral-600);
+    }
+
+    .feedback-body {
+      font-size: 0.94rem;
+      color: var(--navy-800);
+    }
+
+    .wason-breakdown {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .breakdown-item {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .breakdown-item strong {
+      color: var(--navy-900);
+    }
+
+    .stat-callout {
+      margin-top: 14px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      color: var(--amber-700);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Tablas pedagógicas (Isomorfismo y Guía de repaso) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==========================================================================
+       Pantalla Final de Resultados y Guía de Repaso
+       ========================================================================== */
+    .results-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo-700), var(--indigo-600));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 24px rgba(67, 56, 202, 0.25);
+    }
+
+    .score-circle .big-num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-circle .pct {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .block-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .block-stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .block-stat-card h4 {
+      font-size: 0.88rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .block-stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--indigo-700);
+      margin-bottom: 6px;
+    }
+
+    .mini-bar {
+      height: 7px;
+      background: var(--border-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--emerald-500);
+      border-radius: 999px;
+    }
+
+    /* Desplegable Guía de Repaso */
+    .guide-toggle {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+      border: 1px solid var(--indigo-100);
+      margin-bottom: 14px;
+    }
+
+    .guide-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .guide-panel h3 {
+      font-size: 1rem;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .guide-panel h3:not(:first-child) {
+      margin-top: 20px;
+    }
+
+    .logic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .logic-box {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+
+    .logic-box code {
+      display: inline-block;
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Barra superior de progreso y estado -->
+    <header id="topbar" class="topbar" aria-live="polite">
+      <div class="topbar-meta">
+        <span id="block-indicator" class="block-badge">Bloque 1</span>
+        <div class="stats-group">
+          <span id="step-counter">Paso 1 / 14</span>
+          <span id="score-counter" class="score-pill">Puntos: 0</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- PANTALLA 1: INICIO -->
+    <main id="start-screen" class="card">
+      <span class="hero-tag">Máster de Profesorado · Epistemología y Psicología Cognitiva</span>
+      <h1 class="hero-title">Teoría Argumentativa de la Racionalidad</h1>
+      <p class="hero-subtitle">Quiz interactivo sobre la propuesta de Sperber y Mercier</p>
+      <p class="hero-attribution"><strong>Tema 4.</strong> Teoría de la argumentación formal e informal.</p>
+
+      <div class="blocks-overview">
+        <div class="overview-item">
+          <div class="step-num">Bloque 1 · Preguntas 1–5</div>
+          <h3>La Propuesta de Sperber y Mercier</h3>
+          <p>Función evolutiva de la razón, <em>myside bias</em>, vigilancia epistémica, razonamiento grupal y convergencia teórica.</p>
+        </div>
+        <div class="overview-item">
+          <div class="step-num">Bloque 2 · Pasos 6–10</div>
+          <h3>Laboratorio Wason + Lógica</h3>
+          <p>Dos retos interactivos de tarjetas (abstracto y social) para experimentar <em>Modus Ponens</em> y <em>Modus Tollens</em>.</p>
+        </div>
+        <div class="overview-item">
+          <div class="step-num">Bloque 3 · Preguntas 11–14</div>
+          <h3>Epistemología, Críticas e Implicaciones</h3>
+          <p>Verdad y objetividad colectiva, respuestas a críticas, aplicaciones educativas/científicas y giro darwiniano.</p>
+        </div>
+      </div>
+
+      <div class="actions-row" style="justify-content: flex-start;">
+        <button id="start-btn" class="btn btn-primary" type="button">
+          Comenzar Quiz →
+        </button>
+      </div>
+    </main>
+
+    <!-- PANTALLA 2: CONTENEDOR DINÁMICO DE PREGUNTAS Y RETO WASON -->
+    <section id="quiz-screen" class="card hidden" aria-live="polite"></section>
+
+    <!-- PANTALLA 3: RESULTADOS FINALES -->
+    <section id="results-screen" class="card hidden"></section>
+  </div>
+
+  <footer>
+    Teoría Argumentativa de la Racionalidad (Mercier &amp; Sperber) · Recurso docente interactivo
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. BANCO DE DATOS DEL QUIZ (14 PASOS EN 3 BLOQUES)
+         ======================================================================== */
+      const BLOCK_NAMES = {
+        1: "Bloque 1: Fundamentos S&M",
+        2: "Bloque 2: Laboratorio Wason + Lógica",
+        3: "Bloque 3: Implicaciones y Críticas"
+      };
+
+      const STEPS = [
+        /* ---------------- BLOQUE 1: LA PROPUESTA DE SPERBER Y MERCIER ---------------- */
+        {
+          id: 1,
+          block: 1,
+          type: "mcq",
+          kicker: "Pregunta 1 · Tesis central",
+          question: "¿Cuál es la función evolutiva primaria de la razón humana según Sperber y Mercier?",
+          options: [
+            { text: "Producir argumentos para persuadir a otros y evaluar los argumentos ajenos en contextos de interacción social.", correct: true },
+            { text: "Buscar la verdad objetiva mediante la reflexión solitaria e independiente.", correct: false },
+            { text: "Maximizar la utilidad esperada realizando cálculos probabilísticos individuales.", correct: false },
+            { text: "Suprimir las emociones humanas para aplicar reglas de lógica formal pura.", correct: false }
+          ],
+          explanation: "Sperber y Mercier proponen un cambio de paradigma: la razón no evolucionó para el pensamiento solitario, sino para la argumentación social (producción y evaluación de argumentos)."
+        },
+        {
+          id: 2,
+          block: 1,
+          type: "mcq",
+          kicker: "Pregunta 2 · Asimetría fundamental y Myside Bias",
+          question: "¿Cómo reinterpreta la Teoría Argumentativa el sesgo de confirmación (myside bias)?",
+          options: [
+            { text: "Como una característica funcional y adaptativa que permite generar argumentos con rapidez y eficiencia persuasiva, dejando el filtro crítico al evaluador social.", correct: true },
+            { text: "Como un error grave del sistema cognitivo que demuestra la irracionalidad intrínseca del ser humano.", correct: false },
+            { text: "Como un fallo exclusivo de la evaluación crítica cuando analizamos argumentos ajenos.", correct: false },
+            { text: "Como un defecto cognitivo que solo aparece cuando razonamos en grupo.", correct: false }
+          ],
+          explanation: "Existe una asimetría fundamental ('somos mejores críticos que generadores de argumentos'). En la división del trabajo cognitivo, el sesgo propio ayuda a producir razones con rapidez y el escrutinio ajeno filtra la calidad."
+        },
+        {
+          id: 3,
+          block: 1,
+          type: "mcq",
+          kicker: "Pregunta 3 · Vigilancia epistémica",
+          question: "¿Cuál es la función principal de la 'vigilancia epistémica' en la arquitectura cognitiva de la razón argumentativa?",
+          options: [
+            { text: "Evaluar críticamente los argumentos ajenos (detectar falacias, sesgos, verificar coherencia y evidencia) para protegernos de información imprecisa o manipuladora.", correct: true },
+            { text: "Bloquear nuestras intuiciones morales antes de poder comunicarlas a otras personas.", correct: false },
+            { text: "Asegurar que la introspección solitaria siempre alcance la verdad absoluta.", correct: false },
+            { text: "Sustituir por completo la persuasión social por deducciones matemáticas.", correct: false }
+          ],
+          explanation: "La vigilancia epistémica actúa como función protectora en entornos sociales donde la comunicación puede ser errónea, imprecisa o interesada."
+        },
+        {
+          id: 4,
+          block: 1,
+          type: "mcq",
+          kicker: "Pregunta 4 · Razonamiento grupal y justificaciones post-hoc",
+          question: "¿Qué afirmación refleja fielmente la evidencia experimental revisada por la Teoría Argumentativa?",
+          options: [
+            { text: "Los grupos con diversidad de opiniones suelen superar a los individuos más competentes gracias al intercambio argumentativo, y las razones suelen surgir post-hoc para justificar intuiciones previas ante otros.", correct: true },
+            { text: "Los individuos aislados siempre razonan mejor que los grupos porque evitan el contagio de sesgos.", correct: false },
+            { text: "Las intuiciones morales son siempre el resultado final de un cálculo lógico previo y deliberado.", correct: false },
+            { text: "La deliberación grupal solo mejora el rendimiento cuando todos comparten exactamente la misma opinión inicial.", correct: false }
+          ],
+          explanation: "El beneficio del razonamiento grupal depende del intercambio argumentativo y la diversidad de perspectivas; además, muchas justificaciones morales se construyen a posteriori (post-hoc) para convencer a otros."
+        },
+        {
+          id: 5,
+          block: 1,
+          type: "mcq",
+          kicker: "Pregunta 5 · Raíces filosóficas y convergencia teórica",
+          question: "¿Qué aporta la Teoría Argumentativa de Sperber y Mercier respecto a autores como Stephen Toulmin y Chaïm Perelman?",
+          options: [
+            { text: "Proporciona una explicación evolutiva y cognitiva (el 'por qué') a las observaciones descriptivas de Toulmin y Perelman sobre el uso práctico de argumentos ante audiencias reales.", correct: true },
+            { text: "Descarta el papel de la audiencia para regresar exclusivamente a la lógica formal clásica.", correct: false },
+            { text: "Demuestra que la retórica clásica es irrelevante para comprender la psicología cognitiva.", correct: false },
+            { text: "Reduce toda práctica argumentativa a los axiomas de la teoría de la decisión normativa.", correct: false }
+          ],
+          explanation: "Sperber y Mercier sintetizan la retórica clásica, la lógica informal, la psicología cognitiva y la psicología evolucionista en un marco explicativo unificador."
+        },
+
+        /* ---------------- BLOQUE 2: LABORATORIO INTERACTIVO WASON + LÓGICA ---------------- */
+        {
+          id: 6,
+          block: 2,
+          type: "wason",
+          variant: "abstract",
+          kicker: "Paso 6 · Laboratorio Interactivo: Test de Wason (Contexto Abstracto)",
+          rule: "Si una tarjeta tiene una VOCAL en una cara, entonces tiene un NÚMERO PAR en la otra cara.",
+          formula: "P (Vocal) → Q (Número par)",
+          instruction: "Selecciona exactamente las 2 tarjetas que debes girar para comprobar si la regla se cumple o se viola.",
+          cards: [
+            { id: "A", main: "A", sub: "Vocal", logic: "P", isCorrect: true },
+            { id: "K", main: "K", sub: "Consonante", logic: "¬P", isCorrect: false },
+            { id: "4", main: "4", sub: "Número par", logic: "Q", isCorrect: false },
+            { id: "7", main: "7", sub: "Número impar", logic: "¬Q", isCorrect: true }
+          ],
+          statNote: "Dato experimental (Diapositiva 14): En esta versión abstracta con vocales y números, menos del 10% (<10%) de los participantes selecciona las dos tarjetas correctas."
+        },
+        {
+          id: 7,
+          block: 2,
+          type: "wason",
+          variant: "social",
+          kicker: "Paso 7 · Laboratorio Interactivo: Test de Wason (Contexto Social)",
+          rule: "Si una persona bebe alcohol, entonces debe tener al menos 18 años.",
+          formula: "P (Bebe alcohol) → Q (≥ 18 años)",
+          instruction: "Eres el responsable de vigilar que se cumpla la normativa en un bar. Selecciona las 2 tarjetas que debes comprobar para detectar posibles tramposos.",
+          cards: [
+            { id: "cerveza", main: "🍺", sub: "Cerveza (Alcohol)", logic: "P", isCorrect: true },
+            { id: "refresco", main: "🥤", sub: "Refresco", logic: "¬P", isCorrect: false },
+            { id: "25", main: "🪪 25", sub: "25 años", logic: "Q", isCorrect: false },
+            { id: "16", main: "🪪 16", sub: "16 años", logic: "¬Q", isCorrect: true }
+          ],
+          statNote: "Dato experimental (Diapositiva 14): Aunque la estructura lógica es idéntica a la anterior, en este contexto social el acierto salta de <10% a más del 70% (>70%), evidenciando mecanismos especializados en la detección de tramposos."
+        },
+        {
+          id: 8,
+          block: 2,
+          type: "mcq",
+          kicker: "Pregunta 8 · Modus Ponens en el Test de Wason",
+          question: "En la versión abstracta del Test de Wason ('Si hay una vocal en una cara, hay un número par en la otra', con tarjetas A, K, 4, 7), ¿qué tarjeta exige aplicar el Modus Ponens (P → Q, P ⊢ Q)?",
+          options: [
+            { text: "La tarjeta A (P), porque dado el antecedente debemos comprobar si se cumple el consecuente (número par, Q) o si aparece un impar que falsea la regla.", correct: true },
+            { text: "La tarjeta 4 (Q), porque muestra directamente el consecuente de la regla condicional.", correct: false },
+            { text: "La tarjeta 7 (¬Q), porque niega el consecuente de la regla.", correct: false },
+            { text: "La tarjeta K (¬P), porque niega el antecedente de la regla.", correct: false }
+          ],
+          explanation: "El Modus Ponens parte de afirmar el antecedente (P = vocal A) para deducir que debe cumplirse el consecuente (Q = número par). Si detrás hubiera un número impar, la regla quedaría refutada."
+        },
+        {
+          id: 9,
+          block: 2,
+          type: "mcq",
+          kicker: "Pregunta 9 · Modus Tollens en el Test de Wason",
+          question: "En la versión social del Test de Wason ('Si alguien bebe alcohol, debe tener al menos 18 años', con tarjetas Cerveza, Refresco, 25 años, 16 años), ¿qué regla lógica se aplica intuitivamente al comprobar qué bebe la persona de 16 años?",
+          options: [
+            { text: "El Modus Tollens (P → Q, ¬Q ⊢ ¬P), ya que al constatar ¬Q (no tiene 18 años) debemos verificar que se cumpla ¬P (no está bebiendo alcohol).", correct: true },
+            { text: "El Modus Ponens, porque partimos de confirmar que está bebiendo alcohol.", correct: false },
+            { text: "La falacia de afirmación del consecuente.", correct: false },
+            { text: "Una inferencia inductiva ajena a la lógica condicional.", correct: false }
+          ],
+          explanation: "En contextos abstractos solemos fallar al aplicar el Modus Tollens (no giramos el 7), pero en un contexto social de detección de tramposos aplicamos el equivalente al Modus Tollens (comprobar al menor de 16 años) de forma casi inmediata."
+        },
+        {
+          id: 10,
+          block: 2,
+          type: "mcq",
+          kicker: "Pregunta 10 · Interpretación experimental de Wason",
+          question: "¿Cómo explica la Teoría Argumentativa el contraste entre el <10% de acierto en el Wason abstracto y el >70% en el Wason social?",
+          options: [
+            { text: "Como evidencia de que la razón humana no es un procesador lógico abstracto de propósito general, sino una capacidad adaptada a contextos sociales, detección de tramposos e intercambio argumentativo.", correct: true },
+            { text: "Porque la versión del alcohol elimina por completo la necesidad de usar el Modus Tollens.", correct: false },
+            { text: "Porque las vocales y los números activan la vigilancia epistémica en exceso y bloquean el razonamiento.", correct: false },
+            { text: "Porque los participantes solo cometen errores lógicos cuando conocen previamente las normas sociales.", correct: false }
+          ],
+          explanation: "La diferencia dramática de rendimiento demuestra la sensibilidad contextual y la orientación social de nuestros mecanismos de razonamiento."
+        },
+
+        /* ---------------- BLOQUE 3: EPISTEMOLOGÍA SOCIAL, CRÍTICAS E IMPLICACIONES ---------------- */
+        {
+          id: 11,
+          block: 3,
+          type: "mcq",
+          kicker: "Pregunta 11 · Estatus de la verdad y objetividad",
+          question: "Según las implicaciones epistemológicas de Sperber y Mercier, ¿cómo debemos entender la verdad y la objetividad?",
+          options: [
+            { text: "La verdad es un subproducto emergente del proceso argumentativo (no el fin primario del razonador aislado) y la objetividad surge de la validación intersubjetiva y colectiva.", correct: true },
+            { text: "La teoría niega la existencia de la verdad objetiva y promueve la sofistería pura.", correct: false },
+            { text: "La objetividad solo se alcanza mediante introspección individual sin ninguna interferencia social.", correct: false },
+            { text: "Los sesgos cognitivos impiden cualquier aproximación colectiva a la verdad.", correct: false }
+          ],
+          explanation: "La racionalidad colectiva supera a la individual: de la interacción entre producción sesgada y evaluación crítica emerge una mejor aproximación a la verdad."
+        },
+        {
+          id: 12,
+          block: 3,
+          type: "mcq",
+          kicker: "Pregunta 12 · Críticas y respuestas de S&M",
+          question: "Ante la crítica de que la teoría subestima el razonamiento individual en dominios formales (como las matemáticas puras), ¿cuál es la respuesta de Sperber y Mercier?",
+          options: [
+            { text: "El uso individual de la razón es un uso derivado de una maquinaria evolucionada para la interacción social, y los propios dominios formales dependen en última instancia de validación social.", correct: true },
+            { text: "Reconocen que las matemáticas puras invalidan por completo el enfoque evolutivo.", correct: false },
+            { text: "Sostienen que ningún ser humano es capaz de razonar a solas bajo ninguna circunstancia.", correct: false },
+            { text: "Afirman que la lógica formal no necesita revisión ni validación entre pares.", correct: false }
+          ],
+          explanation: "Sperber y Mercier defienden que la maquinaria argumentativa puede reciclarse en solitario, pero su diseño óptimo y su validación final siguen siendo sociales."
+        },
+        {
+          id: 13,
+          block: 3,
+          type: "mcq",
+          kicker: "Pregunta 13 · Aplicaciones en educación y ciencia",
+          question: "¿Qué propuesta práctica se alinea mejor con el modelo argumentativo en educación y ciencia?",
+          options: [
+            { text: "Fomentar debates estructurados, diversidad de perspectivas, evaluación colaborativa y mecanismos institucionalizados como la revisión por pares y la replicación.", correct: true },
+            { text: "Centrar la enseñanza exclusivamente en la memorización solitaria de falacias y lógica abstracta.", correct: false },
+            { text: "Reducir la diversidad de puntos de vista en la ciencia para evitar desacuerdos.", correct: false },
+            { text: "Sustituir la revisión por pares por la autoridad epistémica de genios individuales.", correct: false }
+          ],
+          explanation: "El 'genio solitario' es un mito; tanto la educación dialógica como el progreso científico se apoyan en la crítica mutua y la humildad epistémica."
+        },
+        {
+          id: 14,
+          block: 3,
+          type: "mcq",
+          kicker: "Pregunta 14 · Perspectiva histórica (De Platón a Darwin)",
+          question: "¿Cómo sitúa la presentación la propuesta de Sperber y Mercier en la historia de la racionalidad?",
+          options: [
+            { text: "Como una visión darwiniana que naturaliza la razón como adaptación con función social-argumentativa, superando la razón divina platónica y la facultad individual suprema de la Ilustración.", correct: true },
+            { text: "Como una continuación directa de la visión platónica de acceso a verdades eternas.", correct: false },
+            { text: "Como un regreso al individualismo epistémico característico de la Ilustración.", correct: false },
+            { text: "Como un rechazo frontal del giro pragmático y social del siglo XX.", correct: false }
+          ],
+          explanation: "Desde la Antigüedad hasta el siglo XXI se observa un desplazamiento desde la razón como facultad individual y abstracta hacia la racionalidad como práctica social, situada y evolutivamente adaptada."
+        }
+      ];
+
+      /* ========================================================================
+         2. ESTADO DE LA APLICACIÓN Y REFERENCIAS AL DOM
+         ======================================================================== */
+      let currentIndex = 0;
+      let totalScore = 0;
+      let blockScores = { 1: 0, 2: 0, 3: 0 };
+      const blockTotals = { 1: 5, 2: 5, 3: 4 };
+      let selectedWasonIds = [];
+
+      const topbar = document.getElementById("topbar");
+      const blockIndicator = document.getElementById("block-indicator");
+      const stepCounter = document.getElementById("step-counter");
+      const scoreCounter = document.getElementById("score-counter");
+      const progressFill = document.getElementById("progress-fill");
+
+      const startScreen = document.getElementById("start-screen");
+      const quizScreen = document.getElementById("quiz-screen");
+      const resultsScreen = document.getElementById("results-screen");
+      const startBtn = document.getElementById("start-btn");
+
+      /* ========================================================================
+         3. UTILIDADES
+         ======================================================================== */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function updateTopbar() {
+        const step = STEPS[currentIndex];
+        blockIndicator.textContent = BLOCK_NAMES[step.block];
+        stepCounter.textContent = `Paso ${currentIndex + 1} / ${STEPS.length}`;
+        scoreCounter.textContent = `Puntos: ${totalScore}`;
+        const pct = ((currentIndex) / STEPS.length) * 100;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      /* ========================================================================
+         4. RENDERIZADO DE PREGUNTAS TIPO TEST (MCQ)
+         ======================================================================== */
+      function renderMCQ(step) {
+        const letters = ["A", "B", "C", "D"];
+        const shuffledOptions = shuffleArray(step.options);
+
+        quizScreen.innerHTML = `
+          <div class="question-kicker">${step.kicker}</div>
+          <h2 class="question-text">${step.question}</h2>
+          <div class="options-list" id="options-list"></div>
+          <div id="feedback-container"></div>
+          <div class="actions-row">
+            <button id="next-btn" class="btn btn-primary hidden" type="button">
+              ${currentIndex === STEPS.length - 1 ? "Ver Resultados Finales →" : "Siguiente →"}
+            </button>
+          </div>
+        `;
+
+        const optionsList = document.getElementById("options-list");
+        const feedbackContainer = document.getElementById("feedback-container");
+        const nextBtn = document.getElementById("next-btn");
+
+        shuffledOptions.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${opt.text}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            // Bloquear todos los botones
+            const allBtns = optionsList.querySelectorAll(".option-btn");
+            allBtns.forEach((b, i) => {
+              b.disabled = true;
+              if (shuffledOptions[i].correct) {
+                b.classList.add("correct");
+              }
+            });
+
+            const isCorrect = opt.correct;
+            if (isCorrect) {
+              totalScore++;
+              blockScores[step.block]++;
+              scoreCounter.textContent = `Puntos: ${totalScore}`;
+            } else {
+              btn.classList.add("wrong");
+            }
+
+            feedbackContainer.innerHTML = `
+              <div class="feedback-box ${isCorrect ? "is-correct" : "is-wrong"}">
+                <div class="feedback-title">
+                  ${isCorrect ? "✓ ¡Correcto!" : "✕ Respuesta incorrecta"}
+                </div>
+                <div class="feedback-body">${step.explanation}</div>
+              </div>
+            `;
+
+            nextBtn.classList.remove("hidden");
+          });
+
+          optionsList.appendChild(btn);
+        });
+
+        nextBtn.addEventListener("click", goToNextStep);
+      }
+
+      /* ========================================================================
+         5. RENDERIZADO DEL LABORATORIO INTERACTIVO DE WASON
+         ======================================================================== */
+      function renderWason(step) {
+        selectedWasonIds = [];
+
+        quizScreen.innerHTML = `
+          <div class="question-kicker">${step.kicker}</div>
+          <div class="rule-box">
+            <div class="rule-label">Regla condicional a verificar</div>
+            <div class="rule-statement">«${step.rule}»</div>
+            <div class="rule-formula">${step.formula}</div>
+          </div>
+          <p class="wason-instruction">${step.instruction}</p>
+          <div id="selection-hint" class="selection-hint">
+            Selecciona exactamente 2 tarjetas para poder comprobar tu respuesta.
+          </div>
+          <div class="wason-grid" id="wason-grid"></div>
+          <div id="feedback-container"></div>
+          <div class="actions-row">
+            <button id="check-wason-btn" class="btn btn-primary" type="button" disabled>
+              Comprobar selección (0/2)
+            </button>
+            <button id="next-btn" class="btn btn-primary hidden" type="button">
+              Siguiente →
+            </button>
+          </div>
+        `;
+
+        const grid = document.getElementById("wason-grid");
+        const checkBtn = document.getElementById("check-wason-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const hint = document.getElementById("selection-hint");
+        const feedbackContainer = document.getElementById("feedback-container");
+
+        step.cards.forEach((card) => {
+          const el = document.createElement("button");
+          el.type = "button";
+          el.className = "wason-card";
+          el.dataset.id = card.id;
+          el.innerHTML = `
+            <div class="wason-main">${card.main}</div>
+            <div class="wason-sub">${card.sub}</div>
+          `;
+
+          el.addEventListener("click", () => {
+            if (el.classList.contains("locked")) return;
+
+            const idx = selectedWasonIds.indexOf(card.id);
+            if (idx > -1) {
+              selectedWasonIds.splice(idx, 1);
+              el.classList.remove("selected");
+              hint.classList.remove("visible");
+            } else {
+              if (selectedWasonIds.length >= 2) {
+                hint.textContent = "Solo puedes seleccionar 2 tarjetas. Desmarca una si deseas cambiar tu elección.";
+                hint.classList.add("visible");
+                return;
+              }
+              selectedWasonIds.push(card.id);
+              el.classList.add("selected");
+              hint.classList.remove("visible");
+            }
+
+            checkBtn.textContent = `Comprobar selección (${selectedWasonIds.length}/2)`;
+            checkBtn.disabled = selectedWasonIds.length !== 2;
+          });
+
+          grid.appendChild(el);
+        });
+
+        checkBtn.addEventListener("click", () => {
+          hint.classList.remove("visible");
+          const correctIds = step.cards.filter(c => c.isCorrect).map(c => c.id);
+          const isExactMatch =
+            selectedWasonIds.length === 2 &&
+            selectedWasonIds.every(id => correctIds.includes(id));
+
+          // Bloquear tarjetas y mostrar etiquetas lógicas
+          const cardEls = grid.querySelectorAll(".wason-card");
+          cardEls.forEach((el, i) => {
+            const card = step.cards[i];
+            el.classList.add("locked");
+            el.disabled = true;
+
+            const isSelected = selectedWasonIds.includes(card.id);
+            if (card.isCorrect && isSelected) {
+              el.classList.add("result-correct");
+            } else if (!card.isCorrect && isSelected) {
+              el.classList.add("result-wrong");
+            } else if (card.isCorrect && !isSelected) {
+              el.classList.add("result-missed");
+            }
+
+            const tag = document.createElement("span");
+            tag.className = "wason-logic-tag";
+            tag.textContent = card.logic;
+            el.appendChild(tag);
+          });
+
+          if (isExactMatch) {
+            totalScore++;
+            blockScores[step.block]++;
+            scoreCounter.textContent = `Puntos: ${totalScore}`;
+          }
+
+          // Construir explicación pedagógica específica
+          let detailedHTML = "";
+          if (step.variant === "abstract") {
+            detailedHTML = `
+              <p>La solución correcta es girar las tarjetas <strong>A (P)</strong> y <strong>7 (¬Q)</strong>:</p>
+              <div class="wason-breakdown">
+                <div class="breakdown-item">
+                  <strong>Tarjeta A (P) — SÍ girar:</strong> Aplica <em>Modus Ponens</em> (P → Q, P ⊢ Q). Si detrás hubiera un número impar, la regla sería falsa.
+                </div>
+                <div class="breakdown-item">
+                  <strong>Tarjeta 7 (¬Q) — SÍ girar:</strong> Aplica <em>Modus Tollens</em> (P → Q, ¬Q ⊢ ¬P). Si detrás hubiera una vocal, la regla se violaría.
+                </div>
+                <div class="breakdown-item">
+                  <strong>Tarjeta 4 (Q) — NO girar:</strong> Girarla por creer que confirma la regla se vincula a la <em>falacia de afirmación del consecuente</em>; si detrás hay una consonante, la regla sigue siendo válida.
+                </div>
+                <div class="breakdown-item">
+                  <strong>Tarjeta K (¬P) — NO girar:</strong> La regla no restringe qué número puede haber detrás de una consonante.
+                </div>
+              </div>
+              <div class="stat-callout">📊 ${step.statNote}</div>
+            `;
+          } else {
+            detailedHTML = `
+              <p>La solución correcta es comprobar <strong>Cerveza (P)</strong> y <strong>16 años (¬Q)</strong>. Observa el <strong>isomorfismo lógico</strong> exacto con el experimento abstracto anterior:</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tarjeta Social</th>
+                      <th>Equivalente Abstracto</th>
+                      <th>Forma Lógica</th>
+                      <th>¿Comprobar?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>🍺 Cerveza (Alcohol)</td>
+                      <td>Tarjeta A (Vocal)</td>
+                      <td>P → comprobar Q (<strong>Modus Ponens</strong>)</td>
+                      <td><strong>Sí</strong> (¿tiene ≥ 18 años?)</td>
+                    </tr>
+                    <tr>
+                      <td>🪪 16 años</td>
+                      <td>Tarjeta 7 (Impar)</td>
+                      <td>¬Q → comprobar ¬P (<strong>Modus Tollens</strong>)</td>
+                      <td><strong>Sí</strong> (¿bebe alcohol?)</td>
+                    </tr>
+                    <tr>
+                      <td>🪪 25 años</td>
+                      <td>Tarjeta 4 (Par)</td>
+                      <td>Q (irrelevante para infracciones)</td>
+                      <td>No</td>
+                    </tr>
+                    <tr>
+                      <td>🥤 Refresco</td>
+                      <td>Tarjeta K (Consonante)</td>
+                      <td>¬P (irrelevante para infracciones)</td>
+                      <td>No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="stat-callout">📊 ${step.statNote}</div>
+            `;
+          }
+
+          feedbackContainer.innerHTML = `
+            <div class="feedback-box ${isExactMatch ? "is-correct" : "is-wrong"}">
+              <div class="feedback-title">
+                ${isExactMatch ? "✓ ¡Selección exacta!" : "✕ No es la combinación exacta"}
+              </div>
+              <div class="feedback-body">${detailedHTML}</div>
+            </div>
+          `;
+
+          checkBtn.classList.add("hidden");
+          nextBtn.classList.remove("hidden");
+        });
+
+        nextBtn.addEventListener("click", goToNextStep);
+      }
+
+      /* ========================================================================
+         6. NAVEGACIÓN Y PANTALLA FINAL DE RESULTADOS
+         ======================================================================== */
+      function renderCurrentStep() {
+        updateTopbar();
+        const step = STEPS[currentIndex];
+        // Re-disparar animación sutil
+        quizScreen.style.animation = "none";
+        void quizScreen.offsetWidth;
+        quizScreen.style.animation = "";
+
+        if (step.type === "mcq") {
+          renderMCQ(step);
+        } else {
+          renderWason(step);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function goToNextStep() {
+        currentIndex++;
+        if (currentIndex < STEPS.length) {
+          renderCurrentStep();
+        } else {
+          showResults();
+        }
+      }
+
+      function showResults() {
+        progressFill.style.width = "100%";
+        quizScreen.classList.add("hidden");
+        resultsScreen.classList.remove("hidden");
+
+        const totalPct = Math.round((totalScore / STEPS.length) * 100);
+        let verdict = "Buen punto de partida. Revisa la guía de repaso para afianzar los conceptos.";
+        if (totalPct >= 85) {
+          verdict = "¡Excelente dominio de la Teoría Argumentativa y la lógica condicional!";
+        } else if (totalPct >= 60) {
+          verdict = "¡Muy buen trabajo! Comprendes bien los ejes principales de Sperber y Mercier.";
+        }
+
+        const b1Pct = Math.round((blockScores[1] / blockTotals[1]) * 100);
+        const b2Pct = Math.round((blockScores[2] / blockTotals[2]) * 100);
+        const b3Pct = Math.round((blockScores[3] / blockTotals[3]) * 100);
+
+        resultsScreen.innerHTML = `
+          <div class="results-header">
+            <div class="score-circle">
+              <span class="big-num">${totalScore}/${STEPS.length}</span>
+              <span class="pct">${totalPct}% acierto</span>
+            </div>
+            <h2 class="hero-title" style="font-size: 1.65rem;">Resultados del Quiz</h2>
+            <p style="color: var(--text-muted); max-width: 560px; margin: 6px auto 0;">${verdict}</p>
+          </div>
+
+          <div class="block-results">
+            <div class="block-stat-card">
+              <h4>Bloque 1 · Fundamentos S&amp;M</h4>
+              <div class="block-stat-row">
+                <span>${blockScores[1]} / ${blockTotals[1]}</span>
+                <span>${b1Pct}%</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width: ${b1Pct}%;"></div></div>
+            </div>
+            <div class="block-stat-card">
+              <h4>Bloque 2 · Laboratorio Wason + Lógica</h4>
+              <div class="block-stat-row">
+                <span>${blockScores[2]} / ${blockTotals[2]}</span>
+                <span>${b2Pct}%</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width: ${b2Pct}%;"></div></div>
+            </div>
+            <div class="block-stat-card">
+              <h4>Bloque 3 · Implicaciones y Críticas</h4>
+              <div class="block-stat-row">
+                <span>${blockScores[3]} / ${blockTotals[3]}</span>
+                <span>${b3Pct}%</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width: ${b3Pct}%;"></div></div>
+            </div>
+          </div>
+
+          <button id="toggle-guide-btn" class="btn guide-toggle" type="button" aria-expanded="false">
+            <span>📘 Guía de Repaso Rápido (Tabla Comparativa + Wason)</span>
+            <span id="guide-arrow">▼</span>
+          </button>
+
+          <div id="guide-panel" class="guide-panel hidden">
+            <h3>1. Modelo Tradicional vs. Teoría Argumentativa</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Aspecto</th>
+                    <th>Modelo Tradicional</th>
+                    <th>Teoría Argumentativa (S&amp;M)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Función primaria</strong></td>
+                    <td>Búsqueda de la verdad</td>
+                    <td>Persuasión y evaluación de argumentos</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Unidad de análisis</strong></td>
+                    <td>Mente individual</td>
+                    <td>Interacción social</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sesgo de confirmación</strong></td>
+                    <td>Error cognitivo a corregir</td>
+                    <td>Característica funcional / adaptativa</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Contexto óptimo</strong></td>
+                    <td>Reflexión solitaria</td>
+                    <td>Debate grupal con diversidad</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>2. Test de Selección de Wason y Reglas Lógicas</h3>
+            <div class="logic-grid">
+              <div class="logic-box">
+                <strong>Contexto Abstracto (&lt;10% acierto)</strong><br />
+                Regla: Vocal (P) → Par (Q).<br />
+                Tarjetas correctas: <strong>A (P)</strong> y <strong>7 (¬Q)</strong>.
+              </div>
+              <div class="logic-box">
+                <strong>Contexto Social (&gt;70% acierto)</strong><br />
+                Regla: Alcohol (P) → ≥18 años (Q).<br />
+                Tarjetas correctas: <strong>Cerveza (P)</strong> y <strong>16 años (¬Q)</strong>.
+              </div>
+              <div class="logic-box">
+                <strong>Modus Ponens</strong><br />
+                <code>P → Q, P ⊢ Q</code><br />
+                Dado el antecedente (A / Cerveza), comprobamos que se cumpla el consecuente.
+              </div>
+              <div class="logic-box">
+                <strong>Modus Tollens</strong><br />
+                <code>P → Q, ¬Q ⊢ ¬P</code><br />
+                Negado el consecuente (7 / 16 años), verificamos que se niegue el antecedente.
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-row" style="justify-content: center;">
+            <button id="restart-btn" class="btn btn-primary" type="button">
+              ↻ Reiniciar Quiz
+            </button>
+          </div>
+        `;
+
+        const toggleGuideBtn = document.getElementById("toggle-guide-btn");
+        const guidePanel = document.getElementById("guide-panel");
+        const guideArrow = document.getElementById("guide-arrow");
+
+        toggleGuideBtn.addEventListener("click", () => {
+          const isHidden = guidePanel.classList.toggle("hidden");
+          toggleGuideBtn.setAttribute("aria-expanded", String(!isHidden));
+          guideArrow.textContent = isHidden ? "▼" : "▲";
+        });
+
+        document.getElementById("restart-btn").addEventListener("click", startQuiz);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ========================================================================
+         7. INICIO / REINICIO DEL QUIZ
+         ======================================================================== */
+      function startQuiz() {
+        currentIndex = 0;
+        totalScore = 0;
+        blockScores = { 1: 0, 2: 0, 3: 0 };
+
+        startScreen.classList.add("hidden");
+        resultsScreen.classList.add("hidden");
+        quizScreen.classList.remove("hidden");
+        topbar.classList.add("active");
+
+        renderCurrentStep();
+      }
+
+      startBtn.addEventListener("click", startQuiz);
+    })();
+  </script>
+</body>
+</html>
